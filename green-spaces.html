@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081426">
+  <title>Green Spaces Zone | Smart City Explorer</title>
+  <style>
+    :root {
+      --bg: #071426;
+      --panel: #10243b;
+      --panel2: #142d45;
+      --text: #f3f7fb;
+      --muted: #b8c8d8;
+      --green: #74d69a;
+      --green2: #b5f0c8;
+      --line: rgba(255,255,255,.12);
+      --blue: #76baff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text);
+      background: radial-gradient(circle at 85% 5%, #173d46 0, transparent 30%), var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1060px, calc(100% - 36px)); margin: auto; }
+    header { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .brand { font-weight:800; letter-spacing:.04em; }
+    .brand span { color:var(--green); }
+    .back { color:var(--muted); text-decoration:none; font-size:.92rem; }
+    .back:hover { color:white; }
+    .hero { padding: 66px 0 46px; }
+    .eyebrow { color:var(--green2); text-transform:uppercase; letter-spacing:.16em; font-size:.76rem; font-weight:800; }
+    h1 { font-size:clamp(2.5rem, 7vw, 5rem); line-height:1.02; margin:14px 0 18px; letter-spacing:-.045em; }
+    h1 span { color:var(--green); }
+    .intro { max-width:720px; color:var(--muted); font-size:1.12rem; }
+    .hero-tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+    .tag { border:1px solid var(--line); background:rgba(255,255,255,.045); border-radius:999px; padding:7px 13px; color:#dce9f3; font-size:.86rem; }
+    section { padding: 32px 0; }
+    .section-head { margin-bottom:20px; }
+    h2 { font-size:clamp(1.65rem, 4vw, 2.25rem); margin:0 0 8px; letter-spacing:-.025em; }
+    .sub { color:var(--muted); margin:0; }
+    .grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; }
+    .card { background:linear-gradient(145deg, rgba(20,45,69,.96), rgba(13,31,51,.96)); border:1px solid var(--line); border-radius:18px; padding:22px; }
+    .icon { font-size:1.8rem; }
+    h3 { margin:8px 0 7px; font-size:1.2rem; }
+    .card p { margin:0; color:var(--muted); }
+    .feature { display:grid; grid-template-columns:1.1fr .9fr; gap:18px; align-items:stretch; }
+    .highlight { background:linear-gradient(135deg, #153c35, #102b3a); border:1px solid rgba(116,214,154,.25); border-radius:20px; padding:25px; }
+    .highlight h3 { font-size:1.35rem; }
+    .fact { display:flex; gap:12px; padding:13px 0; border-bottom:1px solid var(--line); }
+    .fact:last-child { border:0; }
+    .fact b { color:var(--green2); min-width:105px; }
+    .steps { counter-reset:step; display:grid; gap:12px; }
+    .step { display:flex; gap:14px; align-items:flex-start; background:rgba(255,255,255,.045); border:1px solid var(--line); border-radius:14px; padding:15px; }
+    .num { flex:0 0 30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--green); color:#092018; font-weight:900; }
+    .step p { margin:2px 0 0; color:var(--muted); }
+    .callout { border-left:4px solid var(--green); padding:14px 18px; background:rgba(116,214,154,.08); border-radius:0 12px 12px 0; color:#dcefe4; }
+    .quiz { background:linear-gradient(145deg, #132d46, #0c2036); border:1px solid var(--line); border-radius:20px; padding:24px; }
+    .question { font-weight:750; font-size:1.08rem; margin:0 0 14px; }
+    .options { display:grid; gap:9px; }
+    .options button { text-align:left; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--text); border-radius:12px; padding:12px 14px; font:inherit; cursor:pointer; }
+    .options button:hover { border-color:var(--green); background:rgba(116,214,154,.09); }
+    .options button:focus-visible, a:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+    #feedback { min-height:28px; margin:12px 0 0; color:var(--green2); font-weight:700; }
+    .footer { margin-top:38px; padding:25px 0 38px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+    .footer strong { color:var(--green2); }
+    @media (max-width:700px) {
+      .grid, .feature { grid-template-columns:1fr; }
+      .hero { padding-top:48px; }
+      .nav { align-items:flex-start; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">SMART CITY <span>EXPLORER</span></div>
+      <a class="back" href="index.html">← Back to the Smart City</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Zone 01 · A greener urban future</div>
+      <h1>Green <span>Spaces</span><br>Zone</h1>
+      <p class="intro">A smart city is not only made of tall buildings and busy roads. It also needs parks, trees, gardens and healthy natural spaces where people and wildlife can thrive.</p>
+      <div class="hero-tags">
+        <span class="tag">🌳 Urban parks</span>
+        <span class="tag">🌿 Green roofs</span>
+        <span class="tag">💧 Smart irrigation</span>
+        <span class="tag">🦋 Biodiversity</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>What makes a space green?</h2>
+        <p class="sub">Green spaces are natural or planted areas within a city that support people, plants and animals.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="icon">🌲</div><h3>Urban forests</h3><p>Groups of trees along streets and in neighbourhoods provide shade, create habitats and help make public spaces more pleasant.</p></article>
+        <article class="card"><div class="icon">🌼</div><h3>Community parks</h3><p>Shared outdoor spaces give residents places to walk, play, exercise, relax and spend time together.</p></article>
+        <article class="card"><div class="icon">🏢</div><h3>Green roofs</h3><p>Plants grown on suitable rooftops can add greenery where ground space is limited and help cool the surrounding area.</p></article>
+        <article class="card"><div class="icon">💧</div><h3>Smart watering</h3><p>Soil-moisture sensors and controlled irrigation can help water plants when they need it and reduce unnecessary water use.</p></article>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="highlight">
+        <div class="eyebrow">Technology + nature</div>
+        <h3>How does technology help?</h3>
+        <p style="color:var(--muted)">Technology can help city planners care for green spaces more efficiently. Sensors, mapping tools and data help monitor the condition of parks and trees.</p>
+        <div class="fact"><b>Soil sensors</b><span>Check how much moisture is in the soil.</span></div>
+        <div class="fact"><b>Smart maps</b><span>Help plan parks and identify areas with fewer trees.</span></div>
+        <div class="fact"><b>Weather data</b><span>Helps decide when plants may need watering.</span></div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Why it matters</div>
+        <h3>Benefits for the whole city</h3>
+        <p>Well-planned green spaces can:</p>
+        <ul style="color:var(--muted);padding-left:20px">
+          <li>Provide shade and make outdoor areas more comfortable.</li>
+          <li>Support birds, insects and other urban wildlife.</li>
+          <li>Give people places to exercise and relax.</li>
+          <li>Help absorb rainwater and support healthier urban environments.</li>
+          <li>Bring communities together.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Green spaces around the world</h2>
+        <p class="sub">Cities use different ideas to bring nature into urban life.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>🇸🇬 Singapore</h3><p>Known for integrating greenery into the city through parks, gardens and planted buildings. Its “City in Nature” approach connects green spaces across the urban area.</p></article>
+        <article class="card"><h3>🇳🇱 Amsterdam</h3><p>Uses parks, canalside green areas and cycling-friendly public spaces as part of a city environment designed for people.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>How our model represents this zone</h2>
+        <p class="sub">Look at the Green Spaces section on the physical Smart Cities model.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><p><strong>Green areas and trees</strong><br>Represent parks and planted spaces within the city.</p></div>
+        <div class="step"><span class="num">2</span><p><strong>Solar panels and wind turbines</strong><br>Show how renewable energy can support a more sustainable city.</p></div>
+        <div class="step"><span class="num">3</span><p><strong>QR code experience</strong><br>Scan the zone's QR code to explore how technology can help cities protect and manage green spaces.</p></div>
+      </div>
+      <p class="callout" style="margin-top:18px"><strong>Big idea:</strong> A sustainable city makes room for nature and uses technology thoughtfully to look after it.</p>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Quick knowledge check</h2>
+        <p class="sub">Try this one-question quiz before exploring the next zone.</p>
+      </div>
+      <div class="quiz">
+        <p class="question">Which technology can help a city water plants only when the soil needs it?</p>
+        <div class="options">
+          <button type="button" data-correct="false">A. A traffic signal</button>
+          <button type="button" data-correct="true">B. A soil-moisture sensor</button>
+          <button type="button" data-correct="false">C. A railway timetable</button>
+        </div>
+        <p id="feedback" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <strong>SMART CITIES: Building the Future</strong><br>
+      Global Exploration: Exploring the World Using Technology
+    </div>
+  </footer>
+
+  <script>
+    const answers = document.querySelectorAll('.options button');
+    const feedback = document.getElementById('feedback');
+    answers.forEach(button => {
+      button.addEventListener('click', () => {
+        if (button.dataset.correct === 'true') {
+          feedback.textContent = 'Correct! Soil-moisture sensors help monitor when plants need water. 🌱';
+        } else {
+          feedback.textContent = 'Not quite — think about what can measure water in soil. Try again!';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
